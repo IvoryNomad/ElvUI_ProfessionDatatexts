@@ -30,6 +30,7 @@ An ElvUI plugin that adds datatexts for the player's professions, and the **data
 - Release zips are named `<AddonName>_<semver>.zip` (e.g. `ElvUI_ProfessionDatatexts_1.2.3.zip`). Inside the zip, the folder is **unversioned** (`ElvUI_ProfessionDatatexts/`) so it unzips straight into `Interface/AddOns/`. The folder name must match the `.toc` file name.
 - Build a zip with: `git archive --format=zip --prefix=ElvUI_ProfessionDatatexts/ -o ElvUI_ProfessionDatatexts_X.Y.Z.zip vX.Y.Z` (files marked `export-ignore` in `.gitattributes` are left out).
 - Attach the zip to a GitHub Release for the tag. Zips are never committed.
+- Step-by-step guide: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Workflow
 - The repo root is the addon folder: it can be cloned directly into `Interface/AddOns/ElvUI_ProfessionDatatexts`.
