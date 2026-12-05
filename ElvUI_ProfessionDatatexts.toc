@@ -2,7 +2,7 @@
 ## Title: |cff1784d1ElvUI|r Profession Datatexts
 ## Notes: ElvUI datatexts for your professions, plus a shared profession API other ElvUI plugins can use.
 ## Author: IvoryNomad
-## Version: 0.4.0
+## Version: 0.4.1
 ## RequiredDeps: ElvUI
 ## X-ElvUI-Plugin: true
 

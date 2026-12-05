@@ -1,4 +1,4 @@
-# ElvUI Profession Datatexts (v0.4.0)
+# ElvUI Profession Datatexts (v0.4.1)
 
 ElvUI datatexts for your professions, plus a shared profession API used by ElvUI Profession Bars.
 
