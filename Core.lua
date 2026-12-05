@@ -124,9 +124,10 @@ local SECONDARY = {
 	{ key = 'fishing',     skillLine = 356, label = _G.PROFESSIONS_FISHING or 'Fishing',         english = 'fishing' },
 	{ key = 'firstaid',    skillLine = 129, label = _G.PROFESSIONS_FIRST_AID or 'First Aid',     english = 'first aid' },
 	{ key = 'archaeology', skillLine = 794, label = _G.PROFESSIONS_ARCHAEOLOGY or 'Archaeology', english = 'archaeology' },
-	-- Forever mage-only secondary skill. Not returned by GetProfessions, found in the skill lines by name.
-	-- Its skill line ID is unknown so far: /pdt prints it once found, then it can go here.
-	{ key = 'comprehension', label = 'Comprehension', english = 'comprehension', skillLinesOnly = true },
+	-- Forever mage-only secondary skill. GetProfessions does not return it, so it is looked up in the
+	-- skill lines: by ID first (3012, seen in game with /pdt), then by English name as a backup in case
+	-- the ID differs on another realm or patch. Matching by ID is what makes it work on non-English clients.
+	{ key = 'comprehension', skillLine = 3012, label = 'Comprehension', english = 'comprehension', skillLinesOnly = true },
 }
 
 local LABELS = { primary1 = L_PRIMARY..' 1', primary2 = L_PRIMARY..' 2' }
@@ -255,16 +256,31 @@ local function ScanExtraSkillLines()
 
 	for _, extra in ipairs(SECONDARY) do
 		if extra.skillLinesOnly and not byKey[extra.key] and PDT:IsKeyAvailable(extra.key) then
-			for line = 1, C_SkillInfo.GetNumSkillLines() do
-				local info = C_SkillInfo.GetSkillLineInfo(line)
-				if info and not info.isHeader and (info.skillID == extra.skillLine or (info.name and strlower(info.name) == extra.english)) then
-					AddEntry({
-						key = extra.key, name = info.name, rank = info.rank or 0, maxRank = info.maxRank or 0,
-						modifier = info.modifier or 0, tempPoints = info.tempPoints, skillLine = info.skillID,
-						source = 'C_SkillInfo (skill lines)',
-					})
-					break
+			-- Fast path: ask for the skill line by ID directly.
+			local info = extra.skillLine and C_SkillInfo.GetSkillLineInfoByID and C_SkillInfo.GetSkillLineInfoByID(extra.skillLine)
+			-- maxRank > 0 guards against the API answering for a skill the character has not learned.
+			local found = info and info.name and (info.maxRank or 0) > 0 and 'ID' or nil
+
+			-- Backup: walk the skill list and match by ID or English name.
+			if not found then
+				info = nil
+				for line = 1, C_SkillInfo.GetNumSkillLines() do
+					local candidate = C_SkillInfo.GetSkillLineInfo(line)
+					if candidate and not candidate.isHeader and (candidate.skillID == extra.skillLine or (candidate.name and strlower(candidate.name) == extra.english)) then
+						info = candidate
+						found = candidate.skillID == extra.skillLine and 'ID (list)' or 'name'
+						break
+					end
 				end
+			end
+
+			if info then
+				PDT:Debug('%s found by %s (skill line %s)', extra.key, found, tostring(info.skillID))
+				AddEntry({
+					key = extra.key, name = info.name, rank = info.rank or 0, maxRank = info.maxRank or 0,
+					modifier = info.modifier or 0, tempPoints = info.tempPoints, skillLine = info.skillID or extra.skillLine,
+					source = 'C_SkillInfo by '..found,
+				})
 			end
 		end
 	end
