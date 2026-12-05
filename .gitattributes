@@ -1,0 +1,7 @@
+# Normalize line endings in the repo.
+* text=auto
+
+# Files that are for developers only and stay out of release zips (git archive).
+.gitattributes export-ignore
+.gitignore export-ignore
+AGENTS.md export-ignore

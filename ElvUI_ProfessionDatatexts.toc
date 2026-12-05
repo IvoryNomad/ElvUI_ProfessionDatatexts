@@ -1,0 +1,11 @@
+## Interface: 16001, 11509, 120107
+## Title: |cff1784d1ElvUI|r Profession Datatexts
+## Notes: ElvUI datatexts for your professions, plus a shared profession API other ElvUI plugins can use.
+## Author: IvoryNomad
+## Version: 0.4.0
+## RequiredDeps: ElvUI
+## X-ElvUI-Plugin: true
+
+Core.lua
+Datatexts.lua
+Options.lua

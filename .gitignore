@@ -1,0 +1,15 @@
+# Release zips are built from the repo and attached to GitHub Releases, not committed.
+*.zip
+dist/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Lua tooling output
+luacov.*
